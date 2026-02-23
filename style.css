@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+nav a {
+    margin-left: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: 300;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a i {
+    font-size: 18px;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #8b5cf6;
+    outline: none;
+}
+
+nav a:active {
+    color: #7c3aed;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('./assets/ibiza-sp.jpg') center/cover fixed no-repeat;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 2s ease forwards;
+}
+
+.hero h1 {
+    font-size: 80px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 300;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 14px 40px;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+    background: #a78bfa;
+    outline: none;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* SEÇÕES IMERSIVAS */
+.immersive-section {
+    height: 100vh;
+    background: url('./assets/Praia Cala Comte.webp') center/cover fixed no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.immersive-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    background-attachment: fixed;
+    animation: zoomInBg 0.8s ease-out forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.immersive-section.dalt {
+    background: url('./assets/Dalt Vila.jpg') center/cover fixed no-repeat;
+}
+
+.immersive-section.noite {
+    background: url('./assets/Ushuaia Ibiza.jpg') center/cover fixed no-repeat;
+}
+
+.text {
+    background: rgba(0,0,0,0.6);
+    padding: 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.8s ease-out;
+}
+
+.text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    animation: fadeInDown 0.8s ease-out 0.3s backwards;
+}
+
+.text p {
+    font-size: 20px;
+    font-weight: 300;
+    animation: fadeInUp 0.8s ease-out 0.5s backwards;
+}
+
+.section-icon {
+    font-size: 60px;
+    color: #8b5cf6;
+    margin-bottom: 20px;
+    display: block;
+    animation: bounceIcon 0.8s ease-in-out 0.2s backwards;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes zoomInBg {
+    from {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIcon {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMAÇÃO */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1.2s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.exit {
+    opacity: 0;
+    transform: translateY(-60px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* FOOTER */
+footer {
+    padding: 40px;
+    text-align: center;
+    background: black;
+    font-weight: 300;
+}
+
+/* RESPONSIVO */
+@media(max-width: 900px) {
+    header {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav a {
+        margin-left: 15px;
+        font-size: 14px;
+    }
+
+    nav a i {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .text {
+        padding: 30px;
+        max-width: 90%;
+    }
+
+    .text h2 {
+        font-size: 32px;
+    }
+
+    .text p {
+        font-size: 16px;
+    }
+
+    .section-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .immersive-section {
+        background-attachment: scroll;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 10px 15px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    nav a i {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 14px;
+    }
+
+    .text {
+        padding: 20px;
+    }
+
+    .text h2 {
+        font-size: 24px;
+    }
+
+    .text p {
+        font-size: 14px;
+    }
+
+    .section-icon {
+        font-size: 36px;
+        margin-bottom: 12px;
+    }
+}

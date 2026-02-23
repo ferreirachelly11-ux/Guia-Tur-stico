@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibiza Experience</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">IBIZA</div>
+    <nav>
+        <a href="#praias"><i class="fas fa-water"></i> Praias</a>
+        <a href="#cultura"><i class="fas fa-landmark"></i> Cultura</a>
+        <a href="#noite"><i class="fas fa-moon"></i> Noite</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h1>Conheça Ibiza</h1>
+        <p>A ilha mais bonita da Espanha</p>
+        <a href="#praias" class="btn">Explorar</a>
+    </div>
+</section>
+
+<section id="praias" class="immersive-section">
+    <div class="text reveal">
+        <i class="fas fa-umbrella-beach section-icon"></i>
+        <h2>Praias Paradisíacas</h2>
+        <p>Águas cristalinas e pôr do sol inesquecível em Cala Comte.</p>
+    </div>
+</section>
+
+<section id="cultura" class="immersive-section dalt">
+    <div class="text reveal">
+        <i class="fas fa-gopuram section-icon"></i>
+        <h2>Dalt Vila</h2>
+        <p>História medieval com vista panorâmica para o Mediterrâneo.</p>
+    </div>
+</section>
+
+<section id="noite" class="immersive-section noite">
+    <div class="text reveal">
+        <i class="fas fa-music section-icon"></i>
+        <h2>Vida Noturna</h2>
+        <p>Festas lendárias e energia única no Ushuaïa Ibiza.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Ibiza Experience</p>
+</footer>
+
+<script>
+// Animação ao rolar
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+    const exitTrigger = window.innerHeight * 0.1;
+
+    reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const bottom = el.getBoundingClientRect().bottom;
+
+        // Entrada - elemento entra na tela
+        if (top < trigger) {
+            el.classList.add('active');
+            el.classList.remove('exit');
+        }
+        // Saída - elemento sai da tela para cima
+        else if (bottom < exitTrigger) {
+            el.classList.remove('active');
+            el.classList.add('exit');
+        }
+        // Saída - elemento sai da tela para baixo
+        else if (top > window.innerHeight) {
+            el.classList.remove('active');
+            el.classList.add('exit');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
